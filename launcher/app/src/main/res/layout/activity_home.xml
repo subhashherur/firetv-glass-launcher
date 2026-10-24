@@ -66,6 +66,7 @@
                 android:format12Hour="h:mm"
                 android:format24Hour="HH:mm"
                 android:includeFontPadding="false"
+                android:letterSpacing="-0.03"
                 android:textColor="#FFFFFFFF"
                 android:textSize="100sp" />
 
@@ -87,6 +88,7 @@
             android:layout_marginStart="84dp"
             android:layout_marginTop="282dp"
             android:includeFontPadding="false"
+            android:letterSpacing="-0.02"
             android:singleLine="true"
             android:textColor="#F2FFFFFF"
             android:textSize="50sp" />

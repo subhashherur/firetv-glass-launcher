@@ -183,8 +183,22 @@ stop after the first, so every script runs them one at a time.
 | Device | Fire OS | Chipset |
 |---|---|---|
 | Fire TV Stick 4K (AFTKRT) | Fire OS 8 (Android 11, API 30) | MediaTek |
+| Fire TV Stick 4K 2nd gen (AFTKM, `karat`) | Fire OS 8.1.8.5 (Android 11, API 30) | MediaTek |
 
 Other Fire OS 8 sticks should work. If you try one, open an issue or PR with what happened.
+
+## Changes in this fork
+
+- **Settings button fixed.** Fire OS hosts its Settings UI inside the launcher package
+  (`com.amazon.tv.launcher/.ui.MainSettingsActivity`), so the original service treated it as
+  Amazon's home and bounced straight back to the dock. `HomeButtonService` now ignores launcher
+  windows whose class contains `Settings` and debounces the redirect by 300 ms so Settings wins
+  the race when its task is brought forward.
+- **Inter instead of Outfit**, with the optical-size axis used for display type, plus tighter
+  tracking on the clock and the focused app's title. Inter is the closest open substitute for
+  Apple's SF Pro, which cannot be redistributed with an Android app.
+- **Softer focus**: the glass highlight is thinner and lighter, tiles are rounder, and the
+  focused tile lifts a little further.
 
 ## Related
 
@@ -193,5 +207,5 @@ same for Android TV and Google TV sets.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The **Outfit** font is © The Outfit Project Authors, SIL Open
-Font License 1.1 ([`OFL.txt`](launcher/app/src/main/assets/fonts/OFL.txt)).
+MIT, see [LICENSE](LICENSE). The **Inter** font is © The Inter Project Authors, SIL Open
+Font License 1.1 ([`OFL-Inter.txt`](launcher/app/src/main/assets/fonts/OFL-Inter.txt)).

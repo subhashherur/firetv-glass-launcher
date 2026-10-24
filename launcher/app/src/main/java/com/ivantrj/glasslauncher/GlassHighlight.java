@@ -35,12 +35,12 @@ public class GlassHighlight extends View {
         radius = new SpringValue(420f, 1f, redraw);
         // Unit gradient, scaled to the highlight's height each frame
         sheen = new LinearGradient(0, 0, 0, 1,
-                new int[] {0x47FFFFFF, 0x24FFFFFF, 0x1AFFFFFF},
+                new int[] {0x55FFFFFF, 0x2AFFFFFF, 0x1AFFFFFF},
                 new float[] {0f, 0.45f, 1f}, Shader.TileMode.CLAMP);
         fill.setShader(sheen);
         rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(getResources().getDisplayMetrics().density * 1.2f);
-        rim.setColor(0x52FFFFFF);
+        rim.setStrokeWidth(getResources().getDisplayMetrics().density * 0.8f);
+        rim.setColor(0x33FFFFFF);
         setWillNotDraw(false);
     }
 

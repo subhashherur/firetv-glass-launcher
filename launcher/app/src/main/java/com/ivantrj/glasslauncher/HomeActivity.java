@@ -120,11 +120,11 @@ public class HomeActivity extends Activity {
         pillRow = findViewById(R.id.pills);
         pills = new View[] {findViewById(R.id.pillInputs), findViewById(R.id.pillWifi), findViewById(R.id.pillSettings)};
 
-        greeting.setTypeface(Fonts.outfit(this, 300));
-        ((TextClock) findViewById(R.id.clock)).setTypeface(Fonts.outfit(this, 120));
-        ((TextClock) findViewById(R.id.date)).setTypeface(Fonts.outfit(this, 300));
-        dockTitle.setTypeface(Fonts.outfit(this, 250));
-        for (View pill : pills) ((TextView) ((LinearLayout) pill).getChildAt(1)).setTypeface(Fonts.outfit(this, 400));
+        greeting.setTypeface(Fonts.sans(this, 300));
+        ((TextClock) findViewById(R.id.clock)).setTypeface(Fonts.sans(this, 120));
+        ((TextClock) findViewById(R.id.date)).setTypeface(Fonts.sans(this, 300));
+        dockTitle.setTypeface(Fonts.sans(this, 250));
+        for (View pill : pills) ((TextView) ((LinearLayout) pill).getChildAt(1)).setTypeface(Fonts.sans(this, 400));
 
         glowDrawable = new GradientDrawable();
         glowDrawable.setGradientType(GradientDrawable.RADIAL_GRADIENT);
@@ -523,7 +523,7 @@ public class HomeActivity extends Activity {
             InputsMenu.Entry entry = menuEntries.get(i);
             TextView row = (TextView) inflater.inflate(R.layout.item_input, inputsMenu, false);
             row.setText(entry.label);
-            row.setTypeface(Fonts.outfit(this, 400));
+            row.setTypeface(Fonts.sans(this, 400));
             if (entry.intent == null) row.setAlpha(0.55f);
             else if (menuIdx < 0) menuIdx = i;
             inputsMenu.addView(row);

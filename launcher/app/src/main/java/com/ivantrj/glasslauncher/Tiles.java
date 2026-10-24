@@ -7,7 +7,7 @@ import android.widget.TextView;
 
 /** Shared binding and focus visuals for dock and grid tiles (both use item_tile.xml). */
 final class Tiles {
-    static final float FOCUS_SCALE = 1.08f;
+    static final float FOCUS_SCALE = 1.10f;
     private static final DecelerateInterpolator EASE = new DecelerateInterpolator(1.6f);
 
     static void bind(View cell, AppInfo app) {
@@ -17,7 +17,7 @@ final class Tiles {
         TextView label = cell.findViewById(R.id.label);
         tile.setClipToOutline(true);
         label.setText(app.label);
-        label.setTypeface(Fonts.outfit(cell.getContext(), 400));
+        label.setTypeface(Fonts.sans(cell.getContext(), 400));
         if (app.banner != null) {
             banner.setImageDrawable(app.banner);
             banner.setVisibility(View.VISIBLE);
