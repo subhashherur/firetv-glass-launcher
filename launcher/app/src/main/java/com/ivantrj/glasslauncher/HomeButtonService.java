@@ -38,15 +38,18 @@ public class HomeButtonService extends AccessibilityService {
         if (!AMAZON_LAUNCHER.contentEquals(event.getPackageName())) return;
 
         CharSequence cls = event.getClassName();
+        String name = cls == null ? "" : cls.toString();
         long now = SystemClock.uptimeMillis();
 
-        // Fire OS hosts its whole Settings UI inside the launcher package
-        // (com.amazon.tv.launcher/.ui.SettingsActivity). Opening it also brings the
-        // launcher's task forward first, so a package-only check steals the Settings
-        // button and bounces straight back to the dock. Remember the Settings window
-        // and debounce the redirect: if Settings follows, stay out of the way.
-        if (cls != null && cls.toString().contains("Settings")) {
-            lastSettings = now;
+        // Only the launcher's real home should be replaced. Fire OS renders Settings,
+        // voice search and its results inside the same package
+        // (com.amazon.tv.launcher/.ui.MainSettingsActivity, .ui.SearchActivity, ...),
+        // so a package-only check steals the Settings button and pulls Glass over the
+        // voice UI, which makes in-app voice search look broken.
+        if (!name.contains("HomeActivity")) {
+            // Cancel a redirect that a Home window queued a moment ago: the launcher's
+            // task comes forward on its way to Settings or a voice result screen.
+            if (name.contains("Settings")) lastSettings = now;
             if (pending != null) handler.removeCallbacks(pending);
             return;
         }

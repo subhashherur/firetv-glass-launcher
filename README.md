@@ -189,11 +189,12 @@ Other Fire OS 8 sticks should work. If you try one, open an issue or PR with wha
 
 ## Changes in this fork
 
-- **Settings button fixed.** Fire OS hosts its Settings UI inside the launcher package
-  (`com.amazon.tv.launcher/.ui.MainSettingsActivity`), so the original service treated it as
-  Amazon's home and bounced straight back to the dock. `HomeButtonService` now ignores launcher
-  windows whose class contains `Settings` and debounces the redirect by 300 ms so Settings wins
-  the race when its task is brought forward.
+- **Settings and voice search fixed.** Fire OS hosts both its Settings UI
+  (`com.amazon.tv.launcher/.ui.MainSettingsActivity`) and voice/search results
+  (`SearchResultsDeepLinkActivityDI`, `TextSearchDeepLinkActivityDI`) inside the launcher
+  package, so the original service treated them as Amazon's home and pulled Glass over them.
+  `HomeButtonService` now redirects only for the launcher's `HomeActivity`, and cancels a
+  pending redirect when any other launcher window appears.
 - **Inter instead of Outfit**, with the optical-size axis used for display type, plus tighter
   tracking on the clock and the focused app's title. Inter is the closest open substitute for
   Apple's SF Pro, which cannot be redistributed with an Android app.
