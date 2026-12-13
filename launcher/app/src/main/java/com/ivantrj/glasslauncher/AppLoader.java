@@ -6,9 +6,6 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
 import java.io.BufferedReader;
@@ -24,9 +21,12 @@ import java.util.Map;
 /** Finds launchable apps and splits them into the dock and the grid. Runs off the main thread. */
 final class AppLoader {
 
+    static final int MAX_DOCK = 5;
+
     static final class Result {
         final List<AppInfo> dock = new ArrayList<>();
         final List<AppInfo> grid = new ArrayList<>();
+        Bitmap wall;   // all the app pictures, shown faintly behind everything
     }
 
     static Result load(Context context) {
@@ -50,11 +50,19 @@ final class AppLoader {
         if (dock.isEmpty()) dock = Arrays.asList(context.getResources().getStringArray(R.array.dock_packages));
         for (String pkg : dock) {
             AppInfo app = apps.remove(pkg);
-            if (app != null && result.dock.size() < 4) result.dock.add(app);
+            if (app != null && result.dock.size() < MAX_DOCK) result.dock.add(app);
         }
         result.grid.addAll(apps.values());
         Collator collator = Collator.getInstance();
         result.grid.sort((a, b) -> collator.compare(a.label, b.label));
+        List<Bitmap> pictures = new ArrayList<>();
+        for (AppInfo app : result.dock) pictures.add(app.tile);
+        for (AppInfo app : result.grid) pictures.add(app.tile);
+        if (!pictures.isEmpty()) result.wall = Art.wall(pictures);
+        for (List<AppInfo> list : Arrays.asList(result.dock, result.grid)) for (AppInfo app : list) {
+            Bitmap gpu = app.tile.copy(Bitmap.Config.HARDWARE, false);   // lives in graphics memory only
+            if (gpu != null) { app.tile.recycle(); app.tile = gpu; }
+        }
         return result;
     }
 
@@ -94,43 +102,11 @@ final class AppLoader {
             String label = String.valueOf(ai.loadLabel(pm));
             Drawable banner = ai.loadBanner(pm);
             if (banner == null) banner = ai.applicationInfo.loadBanner(pm);
-            Drawable icon = ai.loadIcon(pm);
-            int glow = sampleColor(banner != null ? banner : icon);
-            return new AppInfo(ai.packageName, label, banner, icon, glow, launch);
+            Bitmap tile = Art.tile(banner, banner == null ? ai.loadIcon(pm) : null), back = Art.backdrop(tile);
+            return new AppInfo(ai.packageName, label, tile, back, launch);
         } catch (Exception e) {
             return null;
         }
-    }
-
-    /** Weighted mean of the colourful pixels, pushed to a bright, saturated glow colour. */
-    static int sampleColor(Drawable d) {
-        if (d == null) return 0xFF8E8E9E;
-        Bitmap bmp = Bitmap.createBitmap(32, 18, Bitmap.Config.ARGB_8888);
-        Rect old = new Rect(d.getBounds());
-        d.setBounds(0, 0, 32, 18);
-        d.draw(new Canvas(bmp));
-        d.setBounds(old);
-        double sx = 0, sy = 0, ss = 0, wsum = 0;
-        float[] hsv = new float[3];
-        for (int py = 0; py < 18; py++) {
-            for (int px = 0; px < 32; px++) {
-                int c = bmp.getPixel(px, py);
-                float a = Color.alpha(c) / 255f;
-                if (a < 0.5f) continue;
-                Color.colorToHSV(c, hsv);
-                double w = hsv[1] * hsv[2] * hsv[2] * a; // favour vivid, bright pixels
-                double rad = Math.toRadians(hsv[0]);
-                sx += Math.cos(rad) * w;
-                sy += Math.sin(rad) * w;
-                ss += hsv[1] * w;
-                wsum += w;
-            }
-        }
-        bmp.recycle();
-        if (wsum < 8) return 0xFF8E8E9E; // monochrome banner: soft neutral glow
-        float hue = (float) ((Math.toDegrees(Math.atan2(sy, sx)) + 360) % 360);
-        float sat = (float) Math.max(0.5, Math.min(0.9, ss / wsum));
-        return Color.HSVToColor(new float[] {hue, sat, 0.95f});
     }
 
     private AppLoader() {}

@@ -90,14 +90,15 @@ list. Updates can still arrive, and a Fire OS update may switch things back on. 
 
 [![Glass app grid](docs/grid.png)](docs/grid.png)
 
-- **Top bar:** clock, greeting, Inputs, Wi-Fi and Settings.
-- **Dock:** your four favourite apps. The big title and the background glow follow the focused app.
-- **Grid:** every other app, alphabetical, 4 columns. Press Down from the dock.
+- **Status bar:** Inputs, Wi-Fi, Settings and the time, top right.
+- **Dock:** up to five favourite apps on frosted glass. The name and the colours behind follow the selected app.
+- **Background:** your apps' artwork, shown faintly. `./configure.sh wallpaper` replaces it with a photo.
+- **Grid:** every other app, alphabetical, 5 columns. Press Down from the dock.
 - **D-pad:** Up and Down always move exactly one row, and the ends of a row never jump elsewhere.
 - **Back** returns to the dock. **Home** while already on Glass does the same.
 - **Menu** (☰) on a tile opens that app's system page (force stop, clear cache, uninstall).
 - Remembers the last focused tile when you come back from an app.
-- Native Java + RecyclerView: about a 4 MB APK and 57 MB of RAM.
+- Plain Java, no libraries: about a 0.5 MB APK. `launcher/build.sh` builds it in seconds without Gradle.
 
 ### Customise
 

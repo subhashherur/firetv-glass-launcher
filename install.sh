@@ -8,7 +8,7 @@ set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 TV="$DIR/tools/tv"
 PKG=com.ivantrj.glasslauncher
-APK="$DIR/launcher/app/build/outputs/apk/debug/app-debug.apk"
+APK="$DIR/launcher/out/glass.apk"
 
 # Use Android Studio's bundled Java when there's no other one
 if ! java -version >/dev/null 2>&1 && [ -z "$JAVA_HOME" ]; then
@@ -20,7 +20,7 @@ if [ ! -f "$DIR/launcher/local.properties" ]; then
 fi
 
 echo "== Building"
-(cd "$DIR/launcher" && ./gradlew -q assembleDebug)
+"$DIR/launcher/build.sh"
 
 echo "== Pushing APK (base64 chunks, md5 verified)"
 "$TV" push "$APK" /data/local/tmp/glass.apk

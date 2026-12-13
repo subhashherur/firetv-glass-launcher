@@ -10,8 +10,8 @@ android {
         applicationId 'com.ivantrj.glasslauncher'
         minSdk 30          // Fire OS 8 on this stick is Android 11 / API 30
         targetSdk 30
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '2.0'
     }
 
     compileOptions {
@@ -20,8 +20,4 @@ android {
     }
 
     lint { abortOnError false; checkReleaseBuilds false }
-}
-
-dependencies {
-    implementation 'androidx.recyclerview:recyclerview:1.3.2'
 }

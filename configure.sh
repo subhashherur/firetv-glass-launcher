@@ -5,7 +5,7 @@
 #   ./configure.sh hide org.videolan.vlc ...  hide apps from the grid (adds to the built-in list)
 #   ./configure.sh hide reset                 show them again
 #   ./configure.sh wallpaper ~/Pictures/x.jpg JPG or PNG, shown dimmed behind everything
-#   ./configure.sh wallpaper none             back to pitch black
+#   ./configure.sh wallpaper none             back to the faint app pictures
 #   ./configure.sh apps                       list installed package names
 # Files live in Glass's private folder and are written with run-as (works for debug builds).
 set -e
